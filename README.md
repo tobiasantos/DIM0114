@@ -61,6 +61,18 @@ O projeto inclui 12 views para consultas analíticas:
 | `vw_tipos_assento` | Tipos de assento disponíveis |
 | `vw_tipos_ingresso` | Tipos de ingresso com totais |
 
+### Regras de Negócio
+
+O sistema implementa as seguintes regras de negócio através de triggers:
+
+| Regra | Descrição | Implementação |
+|-------|-----------|---------------|
+| RN1 | Filme só pode ser removido se não houver sessões futuras | Trigger `trg_filme_delete` |
+| RN2 | Sessão só pode ser criada para data presente ou futura | Trigger `trg_sessao_data_futura` |
+| RN5 | Ingresso não pode ser comprado após início da sessão | Trigger `trg_ingresso_sessao_valida` |
+| RN6 | Assento único por sessão (sem venda duplicada) | Constraint `UNIQUE` |
+| RN9 | Sem conflito de horários na mesma sala | Trigger `trg_sessao_conflito_horario` |
+
 ## Tecnologias
 
 - **SGBD:** SQL Server 2022 Express
@@ -73,7 +85,9 @@ O projeto inclui 12 views para consultas analíticas:
 └── scripts/
     ├── create_tables.sql    # Criação das 8 tabelas
     ├── insert_data.sql      # Dados de teste
-    └── views.sql            # 12 views analíticas
+    ├── views.sql            # 12 views analíticas
+    ├── business_rules.sql   # Triggers de regras de negócio
+    └── tests.sql            # Testes das regras de negócio
 ```
 
 ## Como Executar
@@ -100,6 +114,7 @@ O projeto inclui 12 views para consultas analíticas:
    - `scripts/create_tables.sql` - cria as tabelas
    - `scripts/insert_data.sql` - popula com dados de teste
    - `scripts/views.sql` - cria as views
+   - `scripts/business_rules.sql` - cria as triggers (opcional)
 
 5. Teste as views com consultas como:
    ```sql
